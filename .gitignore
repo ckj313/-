@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime data
+.omx/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Keep sample fixtures, ignore mutable runtime outputs
+/data/crypto_sentiment.db
+/data/dashboard_cache.json
+/data/alerts.json
+/data/kol_signals.runtime.json

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>币圈舆情 AI 看板</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Crypto Sentiment Intelligence</p>
+        <h1>币圈舆情 + 技术位 + AI 解读</h1>
+        <p class="subtext">参考币安 AI 风格，联动 KOL 喊单、Binance 行情、支撑/压力位与风险告警。</p>
+      </div>
+      <div class="toolbar">
+        <label>
+          币种
+          <select id="symbolSelect"></select>
+        </label>
+        <button id="refreshBtn">立即刷新</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card span-2">
+        <div class="section-title-row">
+          <h2>市场总览</h2>
+          <span id="overviewStatus"></span>
+        </div>
+        <div id="overviewGrid" class="overview-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>AI 摘要</h2>
+        <p id="summaryText" class="summary"></p>
+        <div class="stats-row">
+          <div><span>最新价</span><strong id="lastPrice">-</strong></div>
+          <div><span>24h 涨跌</span><strong id="changePercent">-</strong></div>
+          <div><span>热度分</span><strong id="heatScore">-</strong></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>支撑 / 压力位</h2>
+        <div class="levels">
+          <div>
+            <h3>支撑</h3>
+            <ul id="supportList"></ul>
+          </div>
+          <div>
+            <h3>压力</h3>
+            <ul id="resistanceList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-2">
+        <h2>K 线走势</h2>
+        <div id="priceChart" class="chart"></div>
+      </section>
+
+      <section class="card">
+        <h2>KOL 喊单</h2>
+        <div id="sentimentMeta" class="sentiment-meta"></div>
+        <ul id="kolList" class="signal-list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>风险告警</h2>
+        <ul id="alertList" class="alert-list"></ul>
+      </section>
+
+      <section class="card span-2">
+        <h2>手动录入 KOL 信号</h2>
+        <form id="signalForm" class="signal-form">
+          <input name="kol_name" placeholder="KOL 名称" required />
+          <input name="symbol" placeholder="BTCUSDT" required value="BTCUSDT" />
+          <select name="side">
+            <option value="long">看多</option>
+            <option value="short">看空</option>
+            <option value="neutral">中性</option>
+          </select>
+          <input name="confidence" type="number" min="0" max="1" step="0.01" value="0.8" required />
+          <input name="influence" type="number" min="0" max="1" step="0.01" value="0.8" required />
+          <input name="source" placeholder="manual / x / tg" value="manual" required />
+          <textarea name="text" placeholder="喊单内容" required></textarea>
+          <button type="submit">提交信号</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

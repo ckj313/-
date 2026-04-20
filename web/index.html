@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrendPulse 币圈舆情与技术位系统</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Binance AI 风格参考 / 可扩展首版</p>
+        <h1>TrendPulse 币圈舆情与技术位系统</h1>
+        <p class="subtext">融合 KOL 喊单、市场结构、支撑压力位与 AI 风险摘要</p>
+      </div>
+      <div class="actions">
+        <button id="refreshBtn">立即刷新</button>
+        <button id="testAlertBtn" class="ghost">测试告警</button>
+      </div>
+    </header>
+
+    <section class="summary-grid" id="summaryCards"></section>
+
+    <section class="layout-two">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>重点币种雷达</h2>
+          <span id="generatedAt">--</span>
+        </div>
+        <canvas id="scoreChart" height="160"></canvas>
+        <div id="coinCards" class="coin-cards"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>最新 KOL 喊单</h2>
+          <span>本地样例 + 外部源接口</span>
+        </div>
+        <div id="signalsList" class="signal-list"></div>
+      </article>
+    </section>
+
+    <section class="layout-two bottom-layout">
+      <article class="panel">
+        <div class="panel-head">
+          <h2>AI 综合判断</h2>
+          <select id="coinSelector"></select>
+        </div>
+        <div id="aiSummary" class="ai-summary"></div>
+        <div id="levelsTable"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>支撑 / 压力结构</h2>
+          <span>近 40 根 K 线</span>
+        </div>
+        <canvas id="priceChart" height="220"></canvas>
+        <div class="alert-log">
+          <h3>告警日志</h3>
+          <div id="alertList"></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>仅供研究与策略参考，不构成投资建议。真实 KOL 数据建议通过 X / Telegram / RSS / 自建采集器接入。</p>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
